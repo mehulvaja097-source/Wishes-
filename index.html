@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>નવા વર્ષ ની હાર્દીક શુભકામનાઓ!</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #0a0a23;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            text-align: center;
+            animation: colorChange 5s infinite linear;
+            z-index: 10;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: #f0f0f0;
+            text-align: center;
+            margin-top: 10px;
+            z-index: 10;
+            padding-left: 15px;
+            padding-right: 15px;
+            max-width: 600px;
+        }
+
+        @keyframes colorChange {
+            0% { color: #ffadad; }
+            25% { color: #ffd6a5; }
+            50% { color: #fdffb6; }
+            75% { color: #caffbf; }
+            100% { color: #a0c4ff; }
+        }
+
+        .name {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #caffbf;
+            margin-top: 20px;
+            z-index: 10;
+        }
+
+        .firework {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: transparent;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: fireworkExplode 1.5s ease-out forwards;
+            opacity: 0;
+        }
+        @keyframes fireworkExplode {
+            0% { transform: scale(0); opacity: 1; }
+            10% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        .firework-red { background-color: #ff0000; }
+        .firework-blue { background-color: #0000ff; }
+        .firework-green { background-color: #00ff00; }
+        .firework-yellow { background-color: #ffff00; }
+        .firework-purple { background-color: #800080; }
+    </style>
+</head>
+<body>
+
+    <h1 id="greeting-text">નવા વર્ષ ના રામ રામ! 🙏</h1>
+
+    <p class="name">મેહુલ વાજા તરફથી</p>
+
+    <p>આવનારું નવું વર્ષ તમારા જીવનમાં સુખ, શાંતિ અને સમૃદ્ધિ લાવે તેવી દિલથી શુભકામનાઓ.</p>
+
+    <script>
+        function createFirework() {
+            const firework = document.createElement('div');
+            firework.classList.add('firework');
+            const colors = ['firework-red', 'firework-blue', 'firework-green', 'firework-yellow', 'firework-purple'];
+            const randomColorClass = colors[Math.floor(Math.random() * colors.length)];
+            firework.classList.add(randomColorClass);
+            firework.style.left = `${Math.random() * 100}vw`;
+            firework.style.top = `${Math.random() * 100}vh`;
+            document.body.appendChild(firework);
+            firework.addEventListener('animationend', () => {
+                firework.remove();
+            });
+        }
+
+        setInterval(createFirework, 200); // 500ms से 200ms में बदला गया
+
+        // शुरुआत में और भी ज़्यादा आतिशबाज़ी दिखाएँ
+        for (let i = 0; i < 20; i++) {
+            setTimeout(createFirework, i * 100);
+        }
+    </script>
+</body>
+</html>
